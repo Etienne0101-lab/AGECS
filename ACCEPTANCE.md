@@ -80,4 +80,10 @@ from the build run, not illustrations.
   model. Confidence remains null (uncalibrated) by design.
 - Android/Termux execution was not run on a device; capabilities are
   runtime-detected and the target is documented, not claimed.
-- GitHub push is out of scope for this local build.
+- Pushed to github.com/Etienne0101-lab/AGECS main (79 files, head
+  50ba34ad; per-file Contents API — bulk tree API and workflow-file
+  writes return 403 for the GitHub App integration, so CI ships as
+  ci/agecs-ci.yml to copy into .github/workflows/, the MCA-X pattern).
+  Tokenizer verified against MCA-X mca_x/util.py
+  ([a-z0-9][a-z0-9_\-\.]*), so hashing vectors match MCA-X for the
+  same text.
