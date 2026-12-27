@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "answer",
+  "type": "object",
+  "required": [
+    "answer",
+    "claims",
+    "confidence",
+    "abstained",
+    "citations"
+  ],
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "abstained": {
+      "type": "boolean"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/citation"
+      }
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "is_llm": {
+      "type": "boolean"
+    },
+    "domain_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": [
+        "statement",
+        "status",
+        "confidence"
+      ],
+      "properties": {
+        "statement": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "unverified",
+            "contradicted"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "support": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "epistemic_status": {
+          "enum": [
+            "OBSERVED",
+            "INFERRED",
+            "HYPOTHETICAL",
+            "CONTRADICTED",
+            "UNKNOWN",
+            "VERIFIED"
+          ]
+        },
+        "record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "citation": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "quote"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "epistemic_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
