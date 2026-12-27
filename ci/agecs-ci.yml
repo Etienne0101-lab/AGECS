@@ -1,0 +1,20 @@
+# Copy to .github/workflows/agecs-ci.yml in the repo to enable
+# (the GitHub App integration cannot write workflow files directly;
+# same pattern as MCA-X ci/mca-x-ci.yml).
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Offline test suite (stdlib unittest, zero dependencies)
+        run: python -m unittest discover -s tests -v
+      - name: Offline acceptance checks
+        run: sh scripts/run_offline_checks.sh
