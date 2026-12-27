@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reasoning_step",
+  "type": "object",
+  "required": [
+    "stage",
+    "status",
+    "output"
+  ],
+  "properties": {
+    "stage": {
+      "enum": [
+        "retrieve",
+        "hypothesize",
+        "verify",
+        "synthesize",
+        "commit"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "repaired",
+        "abstained",
+        "error"
+      ]
+    },
+    "output": {
+      "type": "object"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "prompt_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false
+}
