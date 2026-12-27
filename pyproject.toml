@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agecs"
+version = "1.0.0"
+description = "AGECS — air-gapped edge cognitive substrate, MCA-X aligned, zero-dependency Python + SQLite"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+# Declared for parity with MCA-X; probed at runtime, never required,
+# and not imported by the v1 core.
+compression = ["zstandard"]
+crypto = ["cryptography"]
+vectors = ["numpy"]
+
+[project.scripts]
+agecs = "agecs.cli:main"
+mca-edge = "agecs.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agecs*"]
+
+[tool.setuptools.package-data]
+agecs = ["migrations/*.sql", "schemas/*.json"]
