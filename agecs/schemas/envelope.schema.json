@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "envelope",
+  "type": "object",
+  "required": [
+    "envelope_schema_version",
+    "kind",
+    "record_id",
+    "tenant_id",
+    "domain_id",
+    "entity_ids",
+    "record_type",
+    "epistemic_status",
+    "confidence",
+    "temporal",
+    "provenance",
+    "relationships",
+    "abstraction",
+    "memory_layer",
+    "importance",
+    "acl",
+    "schema_version",
+    "record_version",
+    "content_hash",
+    "archived",
+    "created_at",
+    "updated_at",
+    "embedding_space",
+    "metadata_hash"
+  ],
+  "properties": {
+    "envelope_schema_version": {
+      "const": "1.0"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tenant_id": {
+      "type": "string"
+    },
+    "domain_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "record_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "epistemic_status": {
+      "enum": [
+        "OBSERVED",
+        "INFERRED",
+        "HYPOTHETICAL",
+        "CONTRADICTED",
+        "UNKNOWN",
+        "VERIFIED"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "temporal": {
+      "type": "object",
+      "required": [
+        "valid_from",
+        "valid_until",
+        "recorded_at",
+        "superseded_by"
+      ],
+      "properties": {
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recorded_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "superseded_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "derivation": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "relationships": {
+      "type": "array"
+    },
+    "abstraction": {
+      "type": "string"
+    },
+    "memory_layer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "importance": {
+      "type": "number"
+    },
+    "acl": {
+      "type": "object"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "record_version": {
+      "type": "integer"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "archived": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "embedding_space": {
+      "type": "object",
+      "required": [
+        "space_id",
+        "geometry",
+        "model",
+        "version",
+        "dim"
+      ],
+      "properties": {
+        "space_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "dim": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false
+}
