@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mca_x_record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "domain_id",
+    "record_type",
+    "content",
+    "entity_ids",
+    "epistemic_status",
+    "confidence",
+    "provenance",
+    "attributes",
+    "relationships",
+    "dimensions",
+    "schema_version",
+    "acl",
+    "layer",
+    "importance",
+    "valid_from",
+    "valid_until",
+    "archived",
+    "superseded_by",
+    "created_at"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant_id": {
+      "type": "string"
+    },
+    "domain_id": {
+      "type": "string"
+    },
+    "record_type": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "epistemic_status": {
+      "enum": [
+        "OBSERVED",
+        "INFERRED",
+        "HYPOTHETICAL",
+        "CONTRADICTED",
+        "UNKNOWN",
+        "VERIFIED"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "derivation": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "attributes": {
+      "type": "object"
+    },
+    "relationships": {
+      "type": "array"
+    },
+    "dimensions": {
+      "type": "object"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "acl": {
+      "type": "object"
+    },
+    "layer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "importance": {
+      "type": "number"
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "archived": {
+      "type": "boolean"
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "integer"
+    },
+    "embeddings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "record_id",
+          "space",
+          "vector",
+          "metadata_envelope",
+          "metadata_hash"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "space": {
+            "type": "object"
+          },
+          "vector": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "metadata_envelope": {
+            "type": "object"
+          },
+          "metadata_hash": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
